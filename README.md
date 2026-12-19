@@ -19,7 +19,8 @@ Kapsam:
 ## İnceleme Raporu
 
 Kapsamlı analiz: [`INCELEME_RAPORU.md`](./INCELEME_RAPORU.md)  
-Dış inceleme notu: [`SMC_kirilim_giris_stop.md`](./SMC_kirilim_giris_stop.md)
+Dış inceleme notu: [`SMC_kirilim_giris_stop.md`](./SMC_kirilim_giris_stop.md)  
+Codex oturum dökümü: [`docs/codex-oturumu-2026-11-18-choch-mss-bos.md`](./docs/codex-oturumu-2026-11-18-choch-mss-bos.md)
 
 ## Dosya Haritası
 
@@ -50,6 +51,7 @@ Dış inceleme notu: [`SMC_kirilim_giris_stop.md`](./SMC_kirilim_giris_stop.md)
 | `docs/architecture-map.md` | Aktif karar akışı ve modül sahiplik sınırları |
 | `docs/luxalgo-smc.txt` | Referans LuxAlgo SMC Pine Script çıktısı |
 | `docs/refactor-breakout-quality-plan.md` | Breakout quality refactor kapsam notu |
+| `docs/codex-oturumu-2026-11-18-choch-mss-bos.md` | 18 Kasım 2026 Codex (VS Code) oturumu dökümü: CHoCH/MSS/BOS filtreleri, event başarı tanımı, displacement ve sonraki açılış girişi araştırması |
 | `SMC_kirilim_giris_stop.md` | BOS/MSS kırılım kalitesi, giriş ve stop tasarımı dış inceleme notu |
 
 ## İnceleme Odak Soruları
