@@ -18,7 +18,8 @@ Kapsam:
 
 ## İnceleme Raporu
 
-Kapsamlı analiz: [`INCELEME_RAPORU.md`](./INCELEME_RAPORU.md)
+Kapsamlı analiz: [`INCELEME_RAPORU.md`](./INCELEME_RAPORU.md)  
+Dış inceleme notu (kırılım kalitesi vs kırılım mumu kalitesi, Protected High/Low, Structural Expansion, follow-through, Price Efficiency, MSS/BOS ayrımı): [`docs/dis-inceleme-kirilim-kalitesi-ve-yapi.md`](./docs/dis-inceleme-kirilim-kalitesi-ve-yapi.md)
 
 ## Dosya Haritası
 
@@ -49,6 +50,8 @@ Kapsamlı analiz: [`INCELEME_RAPORU.md`](./INCELEME_RAPORU.md)
 | `docs/architecture-map.md` | Aktif karar akışı ve modül sahiplik sınırları |
 | `docs/luxalgo-smc.txt` | Referans LuxAlgo SMC Pine Script çıktısı |
 | `docs/refactor-breakout-quality-plan.md` | Breakout quality refactor kapsam notu |
+| `docs/dis-inceleme-kirilim-kalitesi-ve-yapi.md` | Dış inceleme notu: kırılım kalitesi vs kırılım mumu kalitesi, Protected High/Low, Structural Expansion, follow-through sınıfları, Price Efficiency, MSS/BOS ayrımı |
+| `analyze-algorithm-repository/` | Dış inceleme için indirilen statik React/Vite analiz uygulaması (kaynak dosyalar) |
 
 ## İnceleme Odak Soruları
 
