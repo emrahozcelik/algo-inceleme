@@ -31,3 +31,39 @@ Kaynak: [Kırılım, giriş ve stop incelemesi](./SMC_kirilim_giris_stop.md#7-ar
 ## Karar kaydı
 
 Her deneyde: revizyon, veri ve ayar kapsamı, önceden belirlenen hipotez, aday sayısı, sonuç ve sınır. Bileşen başına **tut / çıkar / yeni kanıt gerek** önerisi yaz. Ayrı onay olmadan paper veya canlı kullanıma geçme. Ham veri, özel çalışma ağacı içeriği ve kimlik bilgileri bu inceleme reposuna eklenmez.
+
+## 24 Aralık 2026 — devam, fake ve kayıp kök nedenleri
+
+**Araştırma önceliği, canlı strateji değil.** Yerel Automaton_Algo tabanı 1f87933 + 24 Aralık çalışma ağacı değişikliklerinde ATR/zaman/replay ve işlem kayıt düzeltmeleri yazıldı, syntax kontrolü geçti; kullanıcı kabulü/backtest henüz NOT_RUN. Deney başlangıcı bu kesin çalışma ağacının kullanıcı kabulünden sonraki exact revizyonu olacak. Farklı EMA ısınma geçmişlerinin etkisini ayrıca ölç; aynı geçmiş ve periyot karşılaştır. Eski kayıt sadece hipotez girdisi.
+
+### A. Ön gözlem (önceki sürüm, yeni deney değil)
+21 Haziran tarihli yerel 15m event ledger `fts_hybrid_event_ledger_15_20260621_173745.csv` (9 Mayıs 21:30–10 Haziran 23:45 UTC; SHA/git sürümü ve etkili ayarları bu araştırmada kesinleştirilmedi), salt okunur toplulaştırma:
+- 2.138 benzersiz olay; 612 dolmuş INTERNAL işlem, 167 net negatif, 445 net pozitif; 252 SWING yapı-devre dışı, 817 breakout kalite reddi. Reddedilen kayıtların gelecekteki sonucu ortak ham olay etiketleriyle ölçülmedi.
+- Dolan 612 işlemin hepsi A/immediate, 539 puan=100 (%88,1); 7 pozitif R ücret sonrası zarar. Grade/sonuç karşılaştırması ve canlı başarı çıkarımı mümkün değil. Eski ATR, pivot lookahead, zaman ve replay hataları nedeniyle kârlılık/filtre ispatı değil.
+- BOS 277 / 77 net negatif (%27,8), MSS 335 / 90 (%26,9). BOS long 95/39, BOS short 182/38, MSS long 167/46, MSS short 168/44. Yön, sembol, dönem ve seçilim karışmış; herhangi bir yönü/ürünü tercih etme kararı değil.
+- Dolmuş negatif/pozitif kayıtların medyanları:
+
+| Ölçüm | Negatif | Pozitif |
+|---|---:|---:|
+| Kapanışın seviye ötesinde mesafesi / ATR | 0,2637 | 0,4493 |
+| Ters fitil oranı | 0,0769 | 0,0588 |
+| Olay hacim oranı | 1,1534 | 1,3282 |
+| Mum aralığı / ATR | 1,3207 | 1,3466 |
+| Gövde oranı | 0,7736 | 0,7632 |
+
+Kapanış mesafesi ve karşı fitil yön farkı BOS/MSS × long/short dört grubunda da aynı işaretli; hacimde BOS long farkı çok küçük. Erken hipotez, eşik değil. Bütün dolmuş işlemlerin A sınıfı olması skorun tavan etkisini düşündürüyor, ancak eski ağırlıklardan düzeltilmiş güncel skora genellenmez.
+
+### B. Olay atlası — giriş/stop bağımsız
+- Kimlik, sembol/periyot, event close/available time, BOS/MSS, yön, internal/swing, trend öncesi durum. Lokal aralık içi, teyitli dış sınır kırılımı, önceden teyitli ve genişleme yaratmış korunan pivot ayrı eksen; bilinmeyen/başlangıç yapısı ayrı. Sadece yeni HH/LL üretmesi bir sonuç, olay öncesinde bilinen dış sınır ise girdi. Sweep ve dışarıda kapanış sonrası reclaim ayrımı; niyet veya manipülasyon iddiası yok.
+- Ham olay evreninde adayın filtre geçmesi, sonraki yönsel devamı, fake ve sıkışma üç farklı sonuç; fake = önceden tanımlı seviye geri alma/geri kapanma; devam = önceden belirlenen yönsel genişleme koşulu; iki eşik sıra belirsizse UNKNOWN; veri sonu/boşluk ayrı. Ufuklar önceden sabit, örnek 1/3/6/12 kapanmış bar; ATR başlangıçta dondurulur. MFE/MAE dağılımı ve ilk temas sırası; olayın sonraki extremumunu geçmişte sinyal olarak kullanma.
+- Kaybeden nedenleri ayrı: yapı bozuldu, valid yapı ama dar stop önce tetiklendi ve sonra yön devam etti, giriş geç/kötü fiyat, maliyetle negatif, dolum belirsiz/kaçtı, veriden dolayı UNKNOWN. Sınıflama nedenleri birden çok olabilir; bir kapanış nedeni tek başına fake demek değil.
+- Filtre haritası: güncel kaynakta body, range ATR alt/üst, close beyond ATR, close location, opposite wick, score/grade; yaklaşım ve displacement (FVG koşulu), isteğe bağlı confluence/zıt BOS; pivot range yüzdesi rapor alanı. Commit 1771144 ile volume ratio score/gate kaldırılıp skor eşikleri değişti; olay hacmi ayrı ölçülüyor. Eski OB/Fib veya pivot range, hacim, önceki yapı/ER sadece hipotez kolu. Aktif .env okunmadı; tablo kaynak varsayılanı/özellik varlığıdır. Veri geçerliliği, zaman ve kimlik korumaları ablation'da kaldırılmaz.
+- Puan filtresiz ham kontrol; düzeltilmiş mevcut filtreler; tek tek çıkarma ve ayrı ekleme (hacim/pivot genişliği/bağlam vs); ölç: doğru devam payı, eleyip kaçırdığı devamlar, false-positive, kapsam, yön/örnek sayısı ve belirsiz olaylar. Grade dağılımında tavan/yığılma; sınıf üretimi ve gate geçişi ayrı. Aynı veri/horizon. Filtro eklenmesi veya çıkarılması ancak ayrılmış dönem/sembolde tutarlıysa araştırma adayı.
+
+### C. Stop ve giriş karşılaştırması, pivot hipotezi
+- Long BOS için olay mumu low veya kırılım öncesinde kesinleşmiş, önceki anlamlı yükselişi taşıyan kaynak pivot low (short simetri high) farklı geçersizleşme hipotezidir. Lokal dip ile ana korunan dip aynı şey değil; BOS/MSS ve lokal/expansion dizisi ayrı. Pivotun yakın/uzak oluşu ATR ve fiyat yüzdesi ile ölçülür. Dönem sonunda bilinen dip kullanılmaz. Hiç teyitli pivot yoksa uygun değil, aday paydasında tutulur.
+- Giriş sabitken S0 güncel olay mumu+ATR tabanı, S1 teyitli kaynak pivot, S2 ilk düzeltmenin teyitli ekstremumu (ancak onay zamanından sonra kullanılabilir; aynı olay girişinde mevcut değilse N/A) ve S3 volatilite normalizasyonu. Stopu genişletmenin zorunlu etkileri (mesafe, risk normalize miktar ve R, maliyet) ayrı. Aynı risk bütçesi ile aynı pozisyon yönetimi; stop iyileşti sanırken değişen giriş/size etkisini karıştırma. Doğal devam etiketi sabit; stop seçimi etiketi değiştirmez.
+- Stop sabitken M0, retest, kapanmış FVG, ilk düzeltme sonrası onay ve ilk uygulanabilir fiyat adayları; bulunmayan veya geç onaylanan girişlerin paydada kalması. Dokunuş kesin fill değil; 1m sıra belirsizse ve veri eksikse kesin PnL yok. Bütün kombinasyonları birden arayıp en yüksek sonucu seçme.
+- Veri kronolojik geliştirme/validasyon/son ayrılmış dönem ile sembol grupları; sonuç ufku tamamlanmamış örneği sınırda ayır. Kural seçimi sonrası son test kümesini yeniden ayarlamada kullanma. Denenen varyant sayısı ve güven aralığı (blok/olay kümeli) saklanır. Eski tüm denemeler de raporlanır; [Bailey vd., The Probability of Backtest Overfitting](https://scholarworks.wmich.edu/math_pubs/42/). Test sonucu görülmeden stop veya filtre seçimi, büyüklük ve canlı işlem kararı yok.
+
+**Sonraki somut kabul:** 24 Aralık düzeltme revizyonu için kullanıcı regression testi; ham aday ledger ve kapanmış OHLCV + exact config snapshot; olay atlası ilk. Önce aynı evren üzerinde devam/fake/unknown ve eksik kapsam, sonra S0–S1 stop hipotezi; giriş değişikliği ayrı. Çalıştırılmadı, performans ve canlı sonuç UNKNOWN.
